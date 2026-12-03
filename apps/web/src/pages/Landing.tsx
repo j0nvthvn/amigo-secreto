@@ -13,7 +13,10 @@ export function LandingPage() {
           ))}
         </ul>
       </Card>
-      <p className="muted center">{strings.web.playSoon}</p>
+      <p>{strings.web.haveLink}</p>
+      <a className="button secondary" href="/grupos">
+        {strings.web.organize}
+      </a>
     </Layout>
   );
 }

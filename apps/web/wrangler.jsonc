@@ -7,5 +7,5 @@
     // Rutas sin archivo (/r/<token>, /privacidad…) responden index.html
     "not_found_handling": "single-page-application"
   },
-  "routes": [{ "pattern": "tetoco.jflores.tech", "custom_domain": true }]
+  "routes": [{ "pattern": "amigosecreto.jflores.tech", "custom_domain": true }]
 }

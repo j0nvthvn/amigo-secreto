@@ -419,8 +419,8 @@ enabled = true
 project_id = "mlyuwgbhuiikqzxbevnq"
 
 [remotes.te-toco.auth]
-site_url = "https://tetoco.jflores.tech"
-additional_redirect_urls = ["tetoco://**", "https://tetoco.jflores.tech/**"]
+site_url = "https://amigosecreto.jflores.tech"
+additional_redirect_urls = ["tetoco://**", "https://amigosecreto.jflores.tech/**"]
 
 [remotes.te-toco.auth.rate_limit]
 anonymous_users = 30

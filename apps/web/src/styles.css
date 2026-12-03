@@ -296,3 +296,139 @@ p {
   color: var(--ok-text);
   font-weight: 600;
 }
+
+.button.small {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+}
+
+.button.danger {
+  background: var(--error-text);
+  color: var(--bg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.actions.end {
+  justify-content: flex-end;
+}
+
+.actions input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.form select,
+.actions input,
+.manual-link {
+  min-height: 48px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 0 12px;
+  font: inherit;
+}
+
+.form input {
+  width: 100%;
+}
+
+.form .check,
+.check {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.check input,
+.form .check input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  flex: none;
+  accent-color: var(--primary);
+}
+
+.check small {
+  display: block;
+}
+
+.members .member {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.member-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.member strong,
+.receiver,
+h1 {
+  overflow-wrap: anywhere;
+}
+
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.more[open] {
+  flex-basis: 100%;
+}
+
+.link-button {
+  min-height: 44px;
+}
+
+.dialog {
+  max-width: min(420px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.members .member {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.members li,
+.wishlist li {
+  align-items: center;
+}
+
+/* display: flex quita el triángulo nativo de summary */
+summary::after {
+  content: '▾';
+  margin-left: 6px;
+}
+
+details[open] > summary::after {
+  content: '▴';
+}

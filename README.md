@@ -1,14 +1,14 @@
-# Te Tocó
+# Amigo Secreto
 
-Te Tocó es una app Android y web para organizar un Amigo Secreto a distancia. Cada participante entra con un link personal, sin crear cuenta. El sorteo se calcula en el servidor y nadie, ni siquiera quien organiza, puede leerlo completo.
+Web para organizar un amigo secreto a distancia: crear el grupo, sortear y compartir los links por WhatsApp. Cada participante entra con un link personal, sin crear cuenta. El sorteo se calcula en el servidor y nadie, ni siquiera quien organiza, puede leerlo completo.
 
-Proyecto de portafolio: Postgres con acceso solo por RPC, sesiones anónimas de Supabase, un algoritmo de sorteo con restricciones y notificaciones nativas y web.
+Proyecto de portafolio: Postgres con acceso solo por RPC, sesiones anónimas de Supabase, un algoritmo de sorteo con restricciones.
 
 ## Estructura
 
 ```text
-apps/mobile         Expo + Expo Router (Android)
-apps/web            Vite + React (participantes sin la app)
+apps/mobile         Expo + Expo Router (Android), congelada
+apps/web            Vite + React (organizador y participantes)
 packages/shared     Cliente de Supabase, tipos, textos, códigos de error y validaciones
 supabase/           Migraciones, Edge Functions (Deno) y pruebas pgTAP
 docs/DECISIONS.md   Decisiones de implementación

@@ -3,8 +3,8 @@
  * Las RPC los lanzan con `raise exception using errcode = 'P0001', message = '<codigo>'`.
  */
 export const errorMessages = {
-  not_authenticated: 'Tu sesión expiró. Vuelve a abrir tu link.',
-  anonymous_not_allowed: 'Para crear un grupo tienes que iniciar sesión con Google.',
+  not_authenticated: 'Tu sesión expiró. Vuelve a entrar o abre de nuevo tu link.',
+  anonymous_not_allowed: 'Para crear un grupo tienes que iniciar sesión.',
   not_owner: 'Solo quien organiza el grupo puede hacer esto.',
   not_member: 'No eres parte de este grupo.',
   not_found: 'No encontramos lo que buscas.',
