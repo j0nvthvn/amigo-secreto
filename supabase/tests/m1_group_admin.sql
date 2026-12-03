@@ -18,11 +18,11 @@ grant select on ctx, g, m to authenticated;
 select pg_temp.login((select owner from ctx));
 
 -- update_group
-select lives_ok($$ select public.update_group((select id from g), 'Familia', current_date + 40, 'Parque', 15000, 'CLP') $$,
+select lives_ok($$ select public.update_group((select id from g), 'Familia', (now() at time zone 'America/Santiago')::date + 40, 'Parque', 15000, 'CLP') $$,
   'el dueño edita el grupo');
-select throws_ok($$ select public.update_group((select id from g), 'Familia', current_date - 1) $$,
+select throws_ok($$ select public.update_group((select id from g), 'Familia', (now() at time zone 'America/Santiago')::date - 1) $$,
   'P0001', 'invalid_input', 'no puede mover la fecha al pasado');
-select throws_ok($$ select public.update_group((select id from g), 'Familia', current_date + 40, null, -1) $$,
+select throws_ok($$ select public.update_group((select id from g), 'Familia', (now() at time zone 'America/Santiago')::date + 40, null, -1) $$,
   'P0001', 'invalid_input', 'presupuesto negativo');
 
 -- rename_member
@@ -55,9 +55,9 @@ select is((select count(*) from public.exclusions where group_id = (select id fr
   'quitar un miembro borra sus exclusiones');
 select is((select count(*) from public.wishlist_items where member_id = (select p2 from m)), 0::bigint,
   'y su lista de deseos');
-update public.groups set event_date = current_date - 7 where id = (select id from g);
+update public.groups set event_date = (now() at time zone 'America/Santiago')::date - 7 where id = (select id from g);
 select pg_temp.login((select owner from ctx));
-select throws_ok($$ select public.update_group((select id from g), 'Otro', current_date - 7) $$,
+select throws_ok($$ select public.update_group((select id from g), 'Otro', (now() at time zone 'America/Santiago')::date - 7) $$,
   'P0001', 'group_archived', 'un grupo archivado no se edita');
 select throws_ok($$ select public.rename_member((select p1 from m), 'Ana') $$,
   'P0001', 'group_archived', 'ni se renombran miembros');
