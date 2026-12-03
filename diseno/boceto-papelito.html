@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto papelito doblado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<style>
+/* VOICE familiar, de sobremesa
+   IDEA el papelito de cuaderno cuadriculado, doblado en tres, que se saca de la bolsa
+   PICTURE el papelito grande sobre un mantel liso; se desdobla al tocarlo
+   COLOUR mantel guinda, papel blanco con cuadrícula celeste, tinta de lápiz pasta azul
+   TYPE Nanum Pen Script para lo escrito a mano, Atkinson Hyperlegible para lo demás
+   LAYOUT papelito a la izquierda y lista de quien organiza a la derecha; en celular, uno bajo el otro */
+:root{color-scheme:light dark;--mantel:light-dark(#a3182f,#4a0d19);--papel:light-dark(#fff,#e9edf2);--cuadro:#c9dff0;--tinta:#1b3a8f;--texto:#1c2230;--sobre:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mantel);color:var(--texto);font:17px/1.5 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:auto;padding:24px 16px 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;align-items:start}
+header{grid-column:1/-1;color:var(--sobre)}
+h1{font-size:32px;line-height:1.05;margin:0}
+header p{margin:4px 0 0}
+.papel{background-color:var(--papel);background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);background-size:20px 20px}
+.mano{font-family:'Nanum Pen Script','Segoe Print',cursive;color:var(--tinta);line-height:1.1}
+.escena{perspective:1100px;max-width:380px;width:100%;margin:auto}
+.slip{display:block;width:100%;height:480px;position:relative;transform-style:preserve-3d;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.slip:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.hoja{position:absolute;left:0;right:0;height:160px;transform-style:preserve-3d;transition:transform .7s ease-in-out}
+.cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 20px;backface-visibility:hidden}
+.reves{transform:rotateX(180deg)}
+.medio{top:160px}
+.arriba{top:0;transform-origin:bottom;transform:translateZ(2px) rotateX(-180deg)}
+.abajo{top:320px;transform-origin:top;transform:translateZ(1px) rotateX(180deg)}
+.arriba .cara:first-child{box-shadow:inset 0 -8px 10px -9px #0005}
+.abajo .cara:first-child{box-shadow:inset 0 8px 10px -9px #0005}
+.abierto .abajo{transform:rotateX(0);transition-delay:.45s}
+.abierto .arriba{transform:rotateX(0)}
+.para{font-size:46px}.nombre{font-size:84px}.idea{font-size:30px}
+.pie{background:var(--papel);padding:2px 10px;margin-top:6px}
+.lista{padding:20px;background:var(--papel)}
+.lista h2{font-size:22px;margin:0 0 4px}
+.lista ul{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:60px;border-bottom:1px dashed #8aa4bd}
+.lista .mano{font-size:34px}
+.lista small{display:block;font-size:15px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--tinta);color:#fff;font-weight:700}
+.nota{grid-column:1/-1;color:var(--sobre);margin:0;font-size:15px}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.hoja{transition:none!important}}
+</style></head><body><main>
+<header><h1>Navidad en familia</h1><p>Jueves 24 de diciembre<br>Presupuesto: $15.000</p></header>
+<div class="escena"><button type="button" class="slip" id="slip" aria-expanded="false" aria-label="Papelito doblado para Ana. Toca para desdoblarlo">
+<span class="hoja medio"><span class="cara papel"><span class="mano nombre">Camila</span></span></span>
+<span class="hoja abajo"><span class="cara papel"><span class="pie">Le gustaría</span><span class="mano idea">un libro de recetas</span><span class="mano idea">calcetines con polar</span></span><span class="cara reves papel"></span></span>
+<span class="hoja arriba"><span class="cara papel"><span class="pie">Te tocó regalarle a</span></span><span class="cara reves papel"><span class="mano para">Para Ana</span><span class="pie">Toca para desdoblarlo</span></span></span>
+</button></div>
+<section class="lista"><h2>Lo que ve quien organiza</h2><ul id="gente"></ul></section>
+<p class="nota">Boceto con nombres de ejemplo. Toca el papelito para abrirlo o volver a doblarlo.</p>
+</main><script>{
+const gente=[['Ana','Vio su resultado'],['Bruno','Abrió su link'],['Camila','Abrió su link'],['Diego','No ha abierto su link']];
+document.getElementById('gente').innerHTML=gente.map(([n,e])=>`<li><span><span class="mano">${n}</span><small>${e}</small></span><span class="b">WhatsApp</span></li>`).join('');
+const s=document.getElementById('slip');
+s.addEventListener('click',()=>{const a=s.classList.toggle('abierto');s.setAttribute('aria-expanded',a);s.setAttribute('aria-label',a?'Te tocó regalarle a Camila. Le gustaría: un libro de recetas, calcetines con polar':'Papelito doblado para Ana. Toca para desdoblarlo')});
+}</script></body></html>

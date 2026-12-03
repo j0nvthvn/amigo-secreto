@@ -22,4 +22,5 @@ Web para organizar el amigo secreto de la familia: se crea el grupo, se sortea y
 - 2026-12-02: plan aprobado. Rama `feat/organizador-web`. Pruebas en verde.
 - 2026-12-02: `draw-group` responde CORS. Se prueba sin el proxy local (`cors.test.ts`), porque Kong agrega CORS y tapa el problema.
 - 2026-12-02: organizador web completo (pasos 3 a 7): entrar, mis grupos, crear, administrar, sortear y compartir por WhatsApp. Flujo probado con Playwright a 390 px contra Supabase local.
-- **Próximo paso:** aprobar el boceto del papelito doblado (paso 8) y publicar (paso 9, confirmando cada acción).
+- 2026-12-02: boceto del papelito (`diseno/boceto-papelito.html`, https://claude.ai/artifact/LBHz1paYc8kHVYqNvRKrP8), pendiente de aprobación.
+- **Próximo paso:** si Jonathan lo aprueba, pasarlo a la app (paso 8) y publicar (paso 9, confirmando cada acción).
