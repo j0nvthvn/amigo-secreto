@@ -25,10 +25,20 @@ export async function requireUser(req: Request, admin: SupabaseClient): Promise<
 
 export type ApiResponse = { ok: true } | { ok: false; code: string; message?: string };
 
+/**
+ * La web llama a las funciones desde otro origen. Se permite cualquiera porque la
+ * autorización va en el JWT de la cabecera, no en cookies.
+ */
+export const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
 export function json(body: ApiResponse, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 }
 

@@ -20,3 +20,4 @@ Web para organizar el amigo secreto de la familia: se crea el grupo, se sortea y
 
 ## Estado
 - 2026-12-02: plan aprobado. Rama `feat/organizador-web`. Pruebas en verde.
+- 2026-12-02: `draw-group` responde CORS. Se prueba sin el proxy local (`cors.test.ts`), porque Kong agrega CORS y tapa el problema.

@@ -3,7 +3,7 @@
  * Calcula el sorteo con draw() y, si no es dry_run, lo guarda con commit_draw.
  * Nunca devuelve ni registra las asignaciones.
  */
-import { adminClient, json, requireUser, rpcErrorCode } from "../_shared/admin.ts";
+import { adminClient, corsHeaders, json, requireUser, rpcErrorCode } from "../_shared/admin.ts";
 import { describeError, draw, type DrawOptions, type Exclusion } from "../_shared/draw.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -20,7 +20,8 @@ function parseBody(body: unknown): DrawRequest | null {
   return { group_id, dry_run };
 }
 
-Deno.serve(async (req) => {
+async function handle(req: Request): Promise<Response> {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== "POST") return json({ ok: false, code: "invalid_input" }, 405);
 
   const admin = adminClient();
@@ -98,4 +99,12 @@ Deno.serve(async (req) => {
 
   // 7. Nunca devuelve las asignaciones
   return json({ ok: true });
-});
+}
+
+// Sin esto, un fallo inesperado saldría sin cabeceras CORS y la web solo vería un error de red
+Deno.serve((req) =>
+  handle(req).catch((e) => {
+    console.error("draw-group falló", e instanceof Error ? e.message : (e as { code?: string })?.code);
+    return json({ ok: false, code: "internal" }, 500);
+  })
+);
